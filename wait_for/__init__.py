@@ -64,7 +64,7 @@ def _get_context(func, message=None):
         filename = f_code.co_filename
         if not message:
             params = ", ".join([str(arg) for arg in func.args])
-            message = "partial function %s(%s)" % (func.func.__name__, params)
+            message = (func.func.__name__, params) % "partial function %s(%s)"
     else:
         f_code = six.get_function_code(func)
         line_no = f_code.co_firstlineno
