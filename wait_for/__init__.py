@@ -277,26 +277,34 @@ class RefreshTimer(object):
     """
 
     def __init__(self, time_for_refresh=300, callback=None, *args, **kwargs):
-        self.callback = callback or self.it_is_time
+        """TODO: Implement this function"""
         self.time_for_refresh = time_for_refresh
+        self.callback = callback
         self.args = args
         self.kwargs = kwargs
-        self._is_it_time = False
-        self.start()
+        self.timer = None
+        self.start_time = None
 
     def start(self):
-        t = Timer(self.time_for_refresh, self.callback, self.args, self.kwargs)
-        t.start()
+        """TODO: Implement this function"""
+        self.start_time = get_time()
+        if self.callback is not None:
+            self.timer = Timer(self.time_for_refresh, self.callback, self.args, self.kwargs)
+            self.timer.start()
 
     def it_is_time(self):
-        self._is_it_time = True
+        """TODO: Implement this function"""
+        if self.start_time is None:
+            return False
+        return (get_time() - self.start_time) >= self.time_for_refresh
 
     def reset(self):
-        self._is_it_time = False
-        self.start()
+        """TODO: Implement this function"""
+        if self.timer is not None:
+            self.timer.cancel()
+        self.start_time = None
+        self.timer = None
 
     def is_it_time(self):
-        if self._is_it_time:
-            return True
-        else:
-            return False
+        """TODO: Implement this function"""
+        return self.it_is_time()
