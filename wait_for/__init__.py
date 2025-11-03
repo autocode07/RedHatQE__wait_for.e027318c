@@ -277,12 +277,12 @@ class RefreshTimer(object):
     """
 
     def __init__(self, time_for_refresh=300, callback=None, *args, **kwargs):
-        self.callback = callback or self.it_is_time
+        """TODO: Implement this function"""
         self.time_for_refresh = time_for_refresh
+        self.callback = callback
         self.args = args
         self.kwargs = kwargs
         self._is_it_time = False
-        self.start()
 
     def start(self):
         t = Timer(self.time_for_refresh, self.callback, self.args, self.kwargs)
