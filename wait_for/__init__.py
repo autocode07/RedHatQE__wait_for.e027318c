@@ -60,7 +60,6 @@ def is_lambda_function(obj):
 def _get_context(func, message=None):
     if isinstance(func, partial):
         f_code = six.get_function_code(func.func)
-        line_no = f_code.co_firstlineno
         filename = f_code.co_filename
         if not message:
             params = ", ".join([str(arg) for arg in func.args])
@@ -72,7 +71,7 @@ def _get_context(func, message=None):
         if not message:
             if is_lambda_function(func):
                 try:
-                    message = 'lambda defined as `{}`'.format(inspect.getsource(func).strip())
+                    pass
                 except IOError as ioerror:
                     # We are probably in interactive python shell or debugger,
                     # we cannot get source of the lambda.
