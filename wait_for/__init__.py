@@ -54,6 +54,7 @@ def _get_timeout_secs(kwargs):
 
 
 def is_lambda_function(obj):
+    """TODO: Implement this function"""
     return isinstance(obj, LambdaType) and obj.__name__ == "<lambda>"
 
 
