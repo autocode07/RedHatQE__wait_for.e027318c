@@ -33,7 +33,6 @@ def _parse_time(t):
     parsed, code = calendar.parse(t)
     if code != 2:
         raise ValueError("Could not parse {}!".format(t))
-    parsed = datetime.fromtimestamp(time.mktime(parsed))
     return (parsed - datetime.now()).total_seconds()
 
 
