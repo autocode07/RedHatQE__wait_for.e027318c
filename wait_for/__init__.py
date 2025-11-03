@@ -289,6 +289,7 @@ class RefreshTimer(object):
         t.start()
 
     def it_is_time(self):
+        """TODO: Implement this function"""
         self._is_it_time = True
 
     def reset(self):
