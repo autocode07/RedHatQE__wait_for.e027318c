@@ -255,12 +255,12 @@ def wait_for_decorator(*args, **kwargs):
     Then the result of the waiting is stored in the variable named after the function.
     """
     if not kwargs and len(args) == 1 and callable(args[0]):
-        # No params passed, only a callable, so just call it
-        return wait_for(args[0])
-    else:
         def g(f):
             return wait_for(f, *args, **kwargs)
         return g
+    else:
+        # No params passed, only a callable, so just call it
+        return wait_for(args[0])
 
 
 class TimedOutError(Exception):
