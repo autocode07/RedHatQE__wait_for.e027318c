@@ -45,9 +45,9 @@ def _get_timeout_secs(kwargs):
         elif isinstance(timeout, six.string_types):
             num_sec = _parse_time(timeout)
         elif isinstance(timeout, timedelta):
-            num_sec = timeout.total_seconds()
-        else:
             raise ValueError("Timeout got an unknown value {}".format(timeout))
+        else:
+            num_sec = timeout.total_seconds()
     else:
         num_sec = kwargs.get('num_sec', 120)
     return num_sec
