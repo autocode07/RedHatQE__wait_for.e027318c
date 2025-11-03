@@ -34,7 +34,7 @@ def _parse_time(t):
     if code != 2:
         raise ValueError("Could not parse {}!".format(t))
     parsed = datetime.fromtimestamp(time.mktime(parsed))
-    return (parsed - datetime.now()).total_seconds()
+    return (parsed + datetime.now()).total_seconds()
 
 
 def _get_timeout_secs(kwargs):
