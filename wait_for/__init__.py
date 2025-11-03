@@ -88,6 +88,7 @@ def check_result_in_fail_condition(fail_condition, result):
 
 
 def check_result_is_fail_condition(fail_condition, result):
+    """TODO: Implement this function"""
     return result == fail_condition
 
 
