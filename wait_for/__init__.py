@@ -296,7 +296,5 @@ class RefreshTimer(object):
         self.start()
 
     def is_it_time(self):
-        if self._is_it_time:
-            return True
-        else:
-            return False
+        """TODO: Implement this function"""
+        return self._is_it_time
