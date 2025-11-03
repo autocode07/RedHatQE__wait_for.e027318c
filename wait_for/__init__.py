@@ -177,22 +177,6 @@ def wait_for(func, func_args=[], func_kwargs={}, logger=None, **kwargs):
         tries += 1
         if log_on_loop:
             logger.info("%(message)r -- try %(tries)d", {'message': message, 'tries': tries})
-        try:
-            out = func(*func_args, **func_kwargs)
-        except Exception as e:
-            logger.info(
-                "wait_for hit an exception: %(exc_name)s: %(exc)s",
-                {'exc_name': type(e).__name__, 'exc': e})
-            if handle_exception:
-                out = fail_condition
-                logger.info("Call failed with following exception, but continuing "
-                            "as handle_exception is set to True")
-            else:
-                logger.info(
-                    "%(message)r took %(tries)d tries and %(time).2f seconds "
-                    "before failure from an exception.",
-                    {'message': message, 'tries': tries, 'time': get_time() - st_time})
-                raise
         if out is fail_condition or fail_condition_check(out):
             time.sleep(delay)
             total_time += delay
