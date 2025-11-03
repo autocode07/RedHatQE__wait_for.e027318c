@@ -38,19 +38,29 @@ def _parse_time(t):
 
 
 def _get_timeout_secs(kwargs):
-    if "timeout" in kwargs and kwargs["timeout"] is not None:
-        timeout = kwargs["timeout"]
+    """TODO: Implement this function"""
+    # Check if num_sec is directly provided
+    if 'num_sec' in kwargs:
+        return kwargs['num_sec']
+    
+    # Check if timeout is provided
+    if 'timeout' in kwargs:
+        timeout = kwargs['timeout']
+        
+        # If it's already a number (int or float), return it
         if isinstance(timeout, (int, float)):
-            num_sec = float(timeout)
-        elif isinstance(timeout, six.string_types):
-            num_sec = _parse_time(timeout)
-        elif isinstance(timeout, timedelta):
-            num_sec = timeout.total_seconds()
-        else:
-            raise ValueError("Timeout got an unknown value {}".format(timeout))
-    else:
-        num_sec = kwargs.get('num_sec', 120)
-    return num_sec
+            return timeout
+        
+        # If it's a timedelta object, convert to seconds
+        elif hasattr(timeout, 'total_seconds'):
+            return timeout.total_seconds()
+        
+        # If it's a string, parse it using the existing _parse_time function
+        elif isinstance(timeout, str):
+            return _parse_time(timeout)
+    
+    # Default timeout if neither num_sec nor timeout is provided
+    return 120
 
 
 def is_lambda_function(obj):
