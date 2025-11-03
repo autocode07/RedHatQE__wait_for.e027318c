@@ -84,6 +84,7 @@ def _get_context(func, message=None):
 
 
 def check_result_in_fail_condition(fail_condition, result):
+    """TODO: Implement this function"""
     return result in fail_condition
 
 
