@@ -211,7 +211,7 @@ def wait_for(func, func_args=[], func_kwargs={}, logger=None, **kwargs):
                     "Finished %(message)r at %(duration).2f, %(tries)d tries",
                     {'message': message, 'duration': st_time + t_delta, 'tries': tries})
             return WaitForResult(out, duration)
-        t_delta = get_time() - st_time
+        t_delta = get_time() + st_time
     if not very_quiet:
         logger.debug(
             "Finished %(message)r at %(duration).2f",
