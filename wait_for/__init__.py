@@ -28,13 +28,37 @@ except AttributeError:
 
 
 def _parse_time(t):
-    global calendar
-
-    parsed, code = calendar.parse(t)
-    if code != 2:
-        raise ValueError("Could not parse {}!".format(t))
-    parsed = datetime.fromtimestamp(time.mktime(parsed))
-    return (parsed - datetime.now()).total_seconds()
+    """TODO: Implement this function"""
+    # Parse the time string using parsedatetime
+    time_struct, parse_status = calendar.parse(t)
+    
+    # If parsing failed, raise an error
+    if parse_status == 0:
+        raise ValueError("Could not parse time string: {}".format(t))
+    
+    # Convert the parsed time to datetime
+    parsed_time = datetime(*time_struct[:6])
+    
+    # Get current time
+    current_time = datetime.now()
+    
+    # Calculate the difference in seconds
+    # If the parsed time is in the future, use the difference
+    # If it's a relative time (like "5 minutes"), parsedatetime will return a future time
+    time_diff = parsed_time - current_time
+    
+    # If the difference is negative or very small, treat it as a relative duration
+    # In this case, try parsing as a relative time duration
+    if time_diff.total_seconds() <= 0:
+        # Try parsing as relative time by adding to current time
+        base_time = datetime.now()
+        time_struct, parse_status = calendar.parse(t, base_time)
+        if parse_status > 0:
+            parsed_time = datetime(*time_struct[:6])
+            time_diff = parsed_time - base_time
+            return time_diff.total_seconds()
+    
+    return time_diff.total_seconds()
 
 
 def _get_timeout_secs(kwargs):
